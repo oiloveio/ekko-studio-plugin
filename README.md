@@ -1,15 +1,16 @@
-# Himalaya 邮箱插件
+# Himalaya 邮箱插件 0.3.0
 
-通过服务器已配置的 Himalaya CLI 查询账号、邮箱、邮件列表、搜索和读取正文。当前适配 Himalaya 2.2.1；只读操作不发送邮件。读取默认不标记已读。安装与配置 Himalaya、邮箱认证需要在 Studio 服务器单独完成；本插件不包含 CLI 或凭据。
+适配 Himalaya 3.0.0，保留 2.x 兼容。插件不包含 CLI，只查询账号、文件夹、邮件列表、搜索和正文；不发送邮件，读取不传 `--seen`。
 
-本目录为独立插件包，包含 plugin.json 与可直接执行的 JavaScript 入口。私有仓库需要将本目录放到 Studio 服务器后，以该目录的服务器绝对路径安装；普通公开 GitHub 链接不能直接安装本私有子目录。项目依赖 Studio 插件 SDK v1 与 Node.js，且系统 PATH 须能找到 himalaya。
+## 升级
 
-插件使用 Studio 进程运行账号的 Himalaya 配置和邮箱凭据，不按 Studio 账号或 Profile 隔离。只有信任所有能够调用工具的用户时才启用，邮件内容可能进入对话记录。
+将本目录作为服务器本地插件源，升级现有 `himalaya-mail`，无需删除原插件。若要并行保留 2.x，在插件全局配置填 3.0 的 CLI 绝对路径 `executable`；留空沿用 Studio 的 PATH。可选 `configPath` 指向单独的 TOML 文件；留空使用 CLI 默认配置。先备份旧配置，3.0 对未知字段及多个默认账号的处理更严格，插件不会自动改写配置。回滚可改回原 CLI/TOML，或重新安装原插件固定提交。
 
-工具示例：`{"action":"list","pageSize":20}`、`{"action":"search","query":"subject 发票"}`、`{"action":"read","id":"42"}`。实际搜索语法、ID 和认证能力取决于服务器 CLI 和邮箱后端。当前未验证服务器安装、登录或真实邮箱访问。
+在「邮箱连接」核对实际 CLI 版本和文件夹访问；页面不读取正文。每个 Studio 用户可保存首选账号，显式 `account` 优先，但 CLI 凭据仍由 Studio 进程的系统账号共享。
 
-## 设置和连接检查
+## 搜索与输出
 
-启用插件后，在 Studio 设置中打开「邮箱连接」，可检查服务器 CLI、默认账号和邮箱文件夹访问。检查不会读取邮件正文；页面不保存密码或授权码，账号配置仍由 Studio 进程所在系统账号的 Himalaya 管理。账号在可调用插件的用户之间共享，不支持按 Studio 用户隔离。
-
-页面可为当前 Studio 用户和 Profile 保存默认账号名称，留空使用 Himalaya 默认账号；工具调用显式传入 `account` 时优先使用显式值。此选择不隔离底层 CLI 凭据或限制其他账号的使用权限。
+- 3.x 示例 `{"action":"search","query":"subject:发票"}`，短语 `subject:"月度 发票"`；2.x 示例 `{"action":"search","query":"subject 发票"}`。
+- 查询原样传给 CLI，不静默翻译；工具保留原生 JSON，包括 3.x 的 camelCase、分页与消息结构。调用方不能假定两代 JSON 结构完全相同。
+- `npm test`；使用非默认二进制时传 `TEST_HIMALAYA_BINARY=/绝对路径/himalaya npm test`。
+- 上游：[v3.0.0](https://github.com/pimalaya/himalaya/releases/tag/v3.0.0)，提交 `24f28e0f0a98d646cc72f68680891e8e1aa5ff29`。

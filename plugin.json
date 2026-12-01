@@ -1,7 +1,7 @@
 {
   "id": "himalaya-mail",
   "name": "Himalaya 邮箱",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "apiVersion": 1,
   "description": "使用 Himalaya CLI 查询邮箱、搜索及读取邮件。",
   "server": "server.mjs",
@@ -25,5 +25,21 @@
       }
     ]
   },
-  "icon": "assets/icon.png"
+  "icon": "assets/icon.png",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "executable": {
+        "type": "string",
+        "title": "Himalaya CLI 绝对路径（留空使用 PATH）",
+        "maxLength": 1024
+      },
+      "configPath": {
+        "type": "string",
+        "title": "Himalaya TOML 绝对路径（可选）",
+        "maxLength": 1024
+      }
+    },
+    "additionalProperties": false
+  }
 }
