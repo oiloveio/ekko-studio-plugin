@@ -16,7 +16,7 @@
 
 ```text
 飞书 CLI：github:oiloveio/ekko-studio-plugin#d7a7125aa64f9b3af68622795c6df60def6c13b1
-Himalaya 邮箱：github:oiloveio/ekko-studio-plugin#86b30c33d0aa07e1f6762718b5cc1d3031e8ac99
+Himalaya 邮箱：github:oiloveio/ekko-studio-plugin#4c67d3b5ac314714920ca3fc2a33e6e3bdd7f945
 Codex 多账号：github:oiloveio/ekko-studio-plugin#757a8d09ba1e861345c9036777bf5616ffd008c8
 ```
 
@@ -47,7 +47,7 @@ Codex 多账号：github:oiloveio/ekko-studio-plugin#757a8d09ba1e861345c9036777b
 ## 服务器准备与权限
 
 - 飞书插件随附官方 lark-cli v1.0.100，不使用服务器已有的 CLI；需要在 Studio 服务器以对应系统用户配置和授权飞书账号。支持 Linux x86_64 / ARM64 和 macOS ARM64，要求可用的 `tar` 及可执行的插件数据目录。
-- 邮箱插件需要在同一环境安装、配置 `himalaya`；本机验证版本为 2.2.1。邮箱插件当前只支持查询和读取，不支持发邮件。
+- 邮箱插件需要在同一环境安装、配置 `himalaya`；已验证 2.1.0 与 3.0.0。邮箱插件当前只支持查询和读取，不支持发邮件。
 - 两个插件都使用 Studio 进程所属操作系统账号的 CLI 配置与凭据，不会随 Studio 用户或 Profile 自动隔离。只有信任所有可调用插件工具的用户时才启用。
 - 飞书插件可执行写入及原生 API 调用；用户授权、飞书权限和 Studio 访问控制需要分别核对。插件拒绝显式 `--yes` / `-y`，但这不构成完整的审批或安全机制。
 - CLI 输出可能进入会话记录；插件限制单次输出 1 MiB 和执行时间 110 秒。
